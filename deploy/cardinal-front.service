@@ -1,0 +1,18 @@
+[Unit]
+Description=Cardinal front end (panel)
+After=network-online.target
+
+[Service]
+DynamicUser=true
+Environment=FRONT_BIND=127.0.0.1:8081
+Environment=SUPABASE_URL=https://YOUR-PROJECT.supabase.co
+ExecStart=/usr/local/bin/cardinal-front
+Restart=always
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+MemoryMax=32M
+
+[Install]
+WantedBy=multi-user.target
