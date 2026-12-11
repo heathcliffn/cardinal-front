@@ -15,3 +15,14 @@ FRONT_BIND=127.0.0.1:8081 SUPABASE_URL=https://YOUR-PROJECT.supabase.co ./target
 ```
 
 `deploy/cardinal-front.service` is a systemd unit for the edge VM.
+
+## Container (Coolify)
+
+Every push to `main` builds `ghcr.io/heathcliffn/cardinal-front:latest` with GitHub Actions
+(`Dockerfile`, `.github/workflows/image.yml`). The image is the static binary on an empty base,
+listening on `0.0.0.0:8081`, running as an unprivileged user, using about 1 MB of RAM.
+
+In Coolify: New resource → Docker Image → `ghcr.io/heathcliffn/cardinal-front:latest`,
+port `8081`, environment `SUPABASE_URL=https://YOUR-PROJECT.supabase.co`.
+The reverse proxy must still send `/api/*`, `/webhooks/*` and `/healthz` to cardinal-back and
+everything else to this container.
